@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <base href="/" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Joel Brando  3D & Graphic Design</title>
   <meta name="description" content="Joel Brando  3D artist and graphic designer based in Amsterdam, crafting visual identities, digital campaigns, and motion work for leading brands." />
@@ -2803,7 +2804,7 @@ body::after  { display: none; }
       document.body.classList.toggle('case-grain', !!data.grain);
       document.body.classList.add('case-open');
       document.documentElement.classList.add('case-open');
-      history.pushState({ caseStudy: id }, '', '#' + id);
+      history.pushState({ caseStudy: id }, '', '/' + id + '/');
     }
 
     function closeCase() {
@@ -2813,7 +2814,7 @@ body::after  { display: none; }
       document.body.style.overflow = '';
       document.body.classList.remove('case-open');
       document.documentElement.classList.remove('case-open');
-      history.replaceState(null, '', location.pathname);
+      history.replaceState(null, '', '/');
     }
 
     // ── Lazy-load images and videos via ScrollTrigger ──
@@ -2832,7 +2833,7 @@ body::after  { display: none; }
       if (cases[id]) {
         openCase(id);
         // Replace the pushState openCase just added so closing doesn't re-open
-        history.replaceState({ caseStudy: id }, '', '#' + id);
+        history.replaceState({ caseStudy: id }, '', '/' + id + '/');
       }
     }
 

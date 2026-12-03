@@ -10,3 +10,4 @@ screenshot.mjs
 *.jpg
 *.mov
 *.MOV
+!og/*.jpg
