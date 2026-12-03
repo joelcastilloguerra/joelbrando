@@ -1256,6 +1256,25 @@ left: 0;
 transform: none;
 }
 }
+.cs-wide-stack {
+position: relative;
+left: 50%;
+transform: translateX(-50%);
+width: 80vw;
+max-width: 1700px;
+display: grid;
+grid-template-columns: 1fr;
+gap: 3px;
+margin-top: 32px;
+}
+.cs-wide-stack .cs-gallery-img { height: auto; }
+.cs-section-bare { padding: 0; border-bottom: none; }
+.cs-section-bare .cs-wide-stack { margin-top: 3px; }
+@media (max-width: 900px) {
+.cs-wide-stack { width: 100%; left: 0; transform: none; }
+}
+.cs-contact { margin-top: 40px; }
+.cs-contact .contact-inner { padding: 96px 24px; }
 .cs-section-video {
 display: block;
 max-height: 72vh;
@@ -1605,6 +1624,23 @@ body::after  { display: none; }
   .etheral-wrapper, .site-etheral { display: none !important; }
 }
 
+  /* ── Remove grain overlay on case‑page videos ── */
+  .cs-section-video,
+  .cs-install-video {
+    position: relative;          /* establish new stacking context */
+    z-index: 20000;              /* above the grain overlay (z-index 9999) */
+    mix-blend-mode: normal;      /* ensure the video is not blended */
+    isolation: isolate;          /* isolate from parent blend contexts */
+  }
+  /* When a case page is open, hide the grain overlay entirely to avoid
+   * bleeding onto the videos. The `case-open` class is added to the
+   * <body> element when a case is viewed, and is removed when leaving.
+   * This ensures the overlay remains visible on all other pages.
+   */
+  body.case-open:not(.case-grain)::before {
+    display: none !important;
+  }
+
 </style>
 </head>
 <body>
@@ -1868,13 +1904,13 @@ body::after  { display: none; }
         <div class="project-cta">View Case Study <svg width="12" height="8" viewBox="0 0 14 10" fill="none"><path d="M9 1L13 5M13 5L9 9M13 5H1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
       </div>
     </div>
-    <div class="project-card col-6 reveal-item" data-delay="100" data-case="johnnie-walker" role="button" tabindex="0" onclick="openCase(this.dataset.case)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCase(this.dataset.case)}">
-      <img class="project-img" data-src="Selected%20work/Johnnie%20Walker/IMGL3923.webp" alt="Johnnie Walker Blue Label × Friandries" style="aspect-ratio:3/2;" />
+    <div class="project-card col-6 reveal-item" data-delay="100" data-case="night-shift" role="button" tabindex="0" onclick="openCase(this.dataset.case)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCase(this.dataset.case)}">
+      <img class="project-img" data-src="Selected%20work/Night%20Shift/03-product.webp" alt="Night Shift Ginger &amp; Lemon can on a wooden bar" style="aspect-ratio:3/2;" />
       <div class="project-overlay"></div>
       <div class="project-info">
-        <p class="project-category">Packaging · Luxury · Brand Collaboration</p>
-        <h3 class="project-name">Johnnie Walker</h3>
-        <p class="project-sub">Blue Label × Friandries  luxury gift packaging</p>
+        <p class="project-category">Branding · Packaging · Non-Alcoholic</p>
+        <h3 class="project-name">Night Shift</h3>
+        <p class="project-sub">A noir identity for a non-alcoholic soda</p>
         <div class="project-cta">View Case Study <svg width="12" height="8" viewBox="0 0 14 10" fill="none"><path d="M9 1L13 5M13 5L9 9M13 5H1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
       </div>
     </div>
@@ -2437,37 +2473,78 @@ body::after  { display: none; }
           }
         ]
       },
-      'johnnie-walker': {
-        title: 'Johnnie Walker',
-        subtitle: 'Blue Label × Friandries',
-        category: 'Packaging Design · Brand Collaboration',
-        client: 'Johnnie Walker / Diageo',
-        year: '2024',
-        role: 'Art Direction · Packaging Design',
-        collab: 'Colourcake',
-        heroImg: 'Selected%20work/Johnnie%20Walker/IMGL3923.webp',
+      'night-shift': {
+        title: 'Night Shift',
+        grain: true,
+        noNumbers: true,
+        subtitle: 'Non-Alcoholic Noir Soda Branding',
+        category: 'Branding · Packaging · Art Direction',
+        client: 'Night Shift (concept brand)',
+        year: '2026',
+        role: 'Brand Identity · Packaging Design · 3D',
+        collab: null,
+        heroImg: 'Selected%20work/Night%20Shift/03-product.webp',
         heroPosition: 'center',
         tools: ['Illustrator', 'Photoshop', 'Blender'],
-        overview: 'A limited-edition gift box designed for the collaboration between Johnnie Walker Blue Label and Friandries Chocolates  a piece built to be kept, not thrown away. Deep navy, gold foil, marbled interiors, and a box construction worthy of what\'s inside.',
+        overview: 'Night Shift is a sharp, botanical, non-alcoholic soda for people who stay out late and want a clear head in the morning. The brand is built around a 1940s noir detective: one figure, one spotlight, and a lot of dark.',
         sections: [
+          { title: 'The Idea', bare: true, images: ['Selected%20work/Night%20Shift/01-title.webp'] },
+          { title: 'Why Night Shift', bare: true, images: ['Selected%20work/Night%20Shift/02-why.webp'] },
+          { title: 'The Product', bare: true, images: ['Selected%20work/Night%20Shift/03-product.webp'] },
+          { title: 'Mission', bare: true, images: ['Selected%20work/Night%20Shift/04-mission.webp'] },
           {
-            title: 'The Packaging',
-            date: '2024',
-            body: 'The brief called for something that felt at home next to a bottle of Blue Label  which means it needed to earn its shelf space. The result is a rigid navy box dressed in signature JW typography, with metallic turquoise script wrapping the exterior edge and a marble-pattern interior that echoes the slow swirl of a fine Scotch.\n\nGold foil stamping carries the Blue Label wordmark. The Friandries name sits below in a clean serif  confident enough to share the stage without competing.',
-            gallery: [
-              'Selected%20work/Johnnie%20Walker/IMGL3923.webp',
-              'Selected%20work/Johnnie%20Walker/IMGL3907.webp'
-            ]
+            title: 'Logo',
+            date: null,
+            body: 'The wordmark is a hand-cut, slightly uneven slab, stacked on two lines so it holds up on a narrow can. The stroke width of the letter I sets the unit X, and that unit defines the clear space around the mark on every side.\n\nThe rough edges keep it from feeling corporate, and it stays readable at the size of a key tag or a match box.',
+            images: ['Selected%20work/Night%20Shift/05-logo.webp']
           },
           {
-            title: 'The Process',
-            date: '2024',
-            body: 'Structural dieline development and 3D prototyping were central to the process  working out how the box would open, how the chocolates would sit, and how the whole thing would feel in someone\'s hands before a single physical unit was produced.',
-            img: 'Selected%20work/Johnnie%20Walker/Artboard%2B1%404x.webp',
-            gallery: [
-              'Selected%20work/Johnnie%20Walker/johhnie_walker_friandries_chocolate_box_render.webp',
-              'Selected%20work/Johnnie%20Walker/JWxFriandries_edit.webp'
-            ]
+            title: 'Typography',
+            date: null,
+            body: 'Payson WF carries the whole brand. It is geometric and clean, with a little roughness in the edges that nods to old printed ephemera.\n\nTitles are set in upper case and gold. Paragraphs are sentence case in warm off-white, with generous line spacing so long copy stays easy to read on black.',
+            images: ['Selected%20work/Night%20Shift/06-typeface.webp', 'Selected%20work/Night%20Shift/07-type-in-use.webp']
+          },
+          {
+            title: 'Colour',
+            date: null,
+            body: 'Four colours, each named after something from the story. Sodium Glow is the streetlamp, Bourbon Amber is the drink in the glass, Dossier Paper is the case file and Alleyway Black is everything else.\n\nBlack does most of the work. Gold is used sparingly, so when it shows up it reads like a light being switched on.',
+            images: ['Selected%20work/Night%20Shift/08-colour.webp']
+          },
+          {
+            title: 'The Label',
+            date: null,
+            body: 'The label puts the figure and his long shadow in the spotlight, with the wordmark below and the flavour and 0.0% in small gold type. The back carries the ingredients and nutrition table, set in the same typeface so the legal copy still belongs to the brand.',
+            images: ['Selected%20work/Night%20Shift/09-label.webp']
+          },
+          {
+            title: 'Case File Box',
+            date: null,
+            body: 'The multipack is a corrugated case file box, closed with a black string and brass eyelets. The cut-out flap opens like a folder, and the shadow of the detective runs across the seam.\n\nInside, four cans sit in the dark like evidence waiting to be opened.',
+            images: ['Selected%20work/Night%20Shift/10-box.webp', 'Selected%20work/Night%20Shift/11-box-open.webp']
+          },
+          {
+            title: 'Business Card',
+            date: null,
+            body: 'Printed on textured stock with a letterpress finish. The front is just the wordmark. The back lists the details as case notes, under the name Philip Marlowe: direct line, all dispatches, located at.\n\nThe line of dots between each label and its detail is a reference to the dotted leaders in the opening credits of old films, where a row of dots joined each role to a name. Here it does the same job, so the card reads like a credit roll.',
+            images: ['Selected%20work/Night%20Shift/12-business-card.webp']
+          },
+          {
+            title: 'Hotel Room Key',
+            date: null,
+            body: 'A motel key tag, the kind that gets stuffed in a coat pocket and mailed back by a stranger. Room 12, Grand Rapids Motel, in gold on black. It works as merchandise and as a small piece of the story.',
+            images: ['Selected%20work/Night%20Shift/13-room-key.webp']
+          },
+          {
+            title: 'Slow Burn Matches',
+            date: null,
+            body: 'Black matchbox, gold match heads, and a debossed detective that is only really visible in the light. The line on the front, built for the slow burn, doubles as the attitude of the brand to a long night.',
+            images: ['Selected%20work/Night%20Shift/14-matches.webp']
+          },
+          {
+            title: 'Notebook',
+            date: null,
+            body: 'A leather notebook with a wrap-over flap and a brass clasp. The silhouette and his shadow are debossed across the cover, so the shadow crosses the flap line when it is closed.',
+            images: ['Selected%20work/Night%20Shift/15-notebook.webp']
           }
         ]
       },
@@ -2577,6 +2654,16 @@ body::after  { display: none; }
     document.getElementById('img-lightbox-close').addEventListener('click', closeLightbox);
     // Delegate clicks on case study images
     document.getElementById('cs-content').addEventListener('click', e => {
+      const cbtn = e.target.closest('.cs-copy-email');
+      if (!cbtn) return;
+      const icon = cbtn.innerHTML;
+      navigator.clipboard.writeText('info@joelbrando.com').then(() => {
+        cbtn.classList.add('copied');
+        cbtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+        setTimeout(() => { cbtn.classList.remove('copied'); cbtn.innerHTML = icon; }, 2000);
+      }).catch(() => {});
+    });
+    document.getElementById('cs-content').addEventListener('click', e => {
       const img = e.target.closest('.cs-section-img, .cs-gallery-img');
       if (img) openLightbox(img.src);
     });
@@ -2613,7 +2700,7 @@ body::after  { display: none; }
         const agencyHtml = sectionCollab
           ? `<p class="cs-section-agency">Agency  <span>${sectionCollab}</span></p>`
           : '';
-        const bodyHtml = s.body.split('\n\n').map(p => `<p>${p}</p>`).join('');
+        const bodyHtml = (s.body || '').split('\n\n').map(p => `<p>${p}</p>`).join('');
         const imgHtml = s.img
           ? `<img class="cs-section-img" src="${asset(s.img)}" alt="${s.title}" loading="lazy" />`
           : '';
@@ -2629,9 +2716,13 @@ body::after  { display: none; }
         const installVideoHtml = s.installVideo
           ? `<div class="cs-bts-wrap"><span class="cs-bts-label">In Context  Eye Film Museum, Amsterdam</span><video class="cs-install-video" src="${asset(s.installVideo)}" autoplay loop muted playsinline controls></video></div>`
           : '';
+        const wideHtml = s.images && s.images.length
+          ? `<div class="cs-wide-stack">${s.images.map((url, gi) => `<img class="cs-gallery-img" src="${asset(url)}" alt="${s.title}${s.images.length > 1 ? '  image ' + (gi + 1) : ''}" loading="lazy" />`).join('')}</div>`
+          : '';
+        if (s.bare) return `<div class="cs-section cs-section-bare">${wideHtml}</div>`;
         return `
           <div class="cs-section">
-            <span class="cs-section-num">${num}${dateSpan}</span>
+            ${data.noNumbers ? '' : `<span class="cs-section-num">${num}${dateSpan}</span>`}
             <h3 class="cs-section-title">${s.title}</h3>
             ${agencyHtml}
             <div class="cs-section-body">${bodyHtml}</div>
@@ -2639,6 +2730,7 @@ body::after  { display: none; }
             ${btsHtml}
             ${imgHtml}
             ${galleryHtml}
+            ${wideHtml}
             ${installVideoHtml}
           </div>`;
       }).join('');
@@ -2679,12 +2771,36 @@ body::after  { display: none; }
           <p class="cs-overview">${data.overview}</p>
           ${sectionsHtml}
         </div>
+        <div class="contact-section cs-contact">
+          <div class="contact-inner">
+            <span class="label" style="display:block; margin-bottom: 20px;">Let's Work Together</span>
+            <h2 class="contact-title">Have a project<br/><em>in mind?</em></h2>
+            <p class="contact-sub">Open to freelance projects, collaborations, and exciting briefs. Let's create something worth talking about.</p>
+            <div class="contact-email-wrap">
+              <a href="mailto:info@joelbrando.com" class="contact-email">info@joelbrando.com</a>
+              <button class="copy-email-btn cs-copy-email" aria-label="Copy email address">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            </div>
+            <div class="contact-details" style="margin-top:48px;">
+              <a href="tel:+31681784952" class="contact-item" style="text-decoration:none;">+31 6 8178 4952</a>
+              <div class="contact-sep"></div>
+              <span class="contact-item">Amsterdam, Netherlands</span>
+              <div class="contact-sep"></div>
+              <div class="social-links">
+                <a href="https://www.instagram.com/byjoelbrando" target="_blank" rel="noopener" class="social-link" aria-label="Instagram"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg></a>
+                <a href="https://www.linkedin.com/in/joelcastilloguerra/" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </div>
       `;
 
       const overlay = document.getElementById('cs-overlay');
       overlay.scrollTop = 0;
       overlay.classList.add('open');
       document.body.style.overflow = 'hidden';
+      document.body.classList.toggle('case-grain', !!data.grain);
       document.body.classList.add('case-open');
       document.documentElement.classList.add('case-open');
       history.pushState({ caseStudy: id }, '', '#' + id);
